@@ -1,0 +1,9 @@
+--- main.simulateur.cpp	2026-12-02 23:41:27.978472900 +0100
++++ main.cpp	2026-12-02 23:31:51.770138900 +0100
+@@ -213,7 +213,7 @@
+ 	xrDesc.submitDepthLayer = true;
+-	xrDesc.backend = nkxr::NkXrBackendType::NK_XR_BACKEND_SIMULATOR;
++	xrDesc.backend = nkxr::NkXrBackendType::NK_XR_BACKEND_OPENXR;
+ 	nkxr::NkXrApplyEnvOverrides(xrDesc);
+ 	bool casqueObtenu = false;
+ 	nkxr::NkXrSession *xrSession = CreerSession(xrDesc, casqueObtenu);

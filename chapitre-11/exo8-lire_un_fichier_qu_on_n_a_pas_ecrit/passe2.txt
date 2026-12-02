@@ -1,0 +1,14 @@
+Ce que ce fichier expose : le fichier lu est Kernel/Runtime/NKXR/src/NKXR/Backend/NkXrOpenXRBackend.cpp, et sa frontière est son en-tête NkXrOpenXRBackend.h. Il déclare une seule classe, NkXrOpenXRBackend, marquée final, qui hérite du contrat NKIXrBackend. Elle offre 31 méthodes publiques et un destructeur. Je les range par rôle.
+
+Cycle de vie : Initialize, Shutdown, GetSystemInfo, GetState, PollEvent, BeginSession, EndSession, RequestExit.
+Boucle de trame : WaitFrame, BeginFrame, EndFrame.
+Poses : LocateViews, LocateSpace, LocateHand.
+Liaison graphique : GetVulkanRequirements, GetVulkanPhysicalDevice, BindVulkan, CreateHmdSwapchains, SubmitEyes.
+Entrées : AttachActions, SyncActions, ApplyHaptic, GetActionStateBool, GetActionStateFloat, GetActionStateVec2, LocateActionPose.
+Affichage et mesure : GetPerfMetrics, GetDisplayRefreshRates, GetDisplayRefreshRate, RequestDisplayRefreshRate, GetVisibilityMask.
+
+Ce qui ne traverse pas la frontière : le .h n'expose aucun type OpenXR. Tout l'état vit dans une structure opaque, OxrState, nommée dans le .h et définie seulement dans le .cpp. Le backend n'en garde qu'un pointeur. Cette structure porte 66 pointeurs de fonctions OpenXR, les poignées d'instance, de session et d'espaces, et les décisions prises à l'initialisation. 
+sLes fonctions d'aide, dont ExtractLibraryPath, LoadActiveRuntimeDirect et MapSessionState, sont dans un espace de noms anonyme : personne hors du fichier ne peut les appeler. Le code d'une application ne voit donc jamais l'API C d'OpenXR.
+
+Ce que le fichier lit en dehors de cette frontière : une variable d'environnement, NK_XR_OPENXR_LOADER, que le .h annonce comme crochet. Initialize la lit directement avec getenv (ligne 321). Or le descripteur de session a un champ prévu pour cela, openXrLoaderPath. 
+Dans mon exemplaire, ce champ est écrit par NkXrApplyEnvOverrides (NkXrConfigEnv.cpp, ligne 92) et n'est lu nulle part. Le module dit que tout réglage est un champ, et le simulateur le respecte. Pour ce réglage-là, une personne qui porte un casque n'a pas de terminal et ne peut pas le poser.

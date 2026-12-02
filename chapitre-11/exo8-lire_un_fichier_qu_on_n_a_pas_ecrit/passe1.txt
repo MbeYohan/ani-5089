@@ -1,0 +1,13 @@
+Ce que l'en-tete annonce : le fichier lu est Kernel/Runtime/NKXR/src/NKXR/Backend/NkXrOpenXRBackend.cpp, 2 150 lignes dans mon exemplaire (dépôt Nkentseu, dernier commit du fichier ae05b469, 13 septembre 2026). Le chapitre parle de 2 257 lignes, donc ce n'est pas tout à fait la version du livre. 
+L'en-tête décrit un backend dont deux étapes sont faites. L'étape 2a trouve le point d'entrée OpenXR, soit avec un loader chargé à l'exécution, soit en découvrant le runtime actif sans loader, puis crée l'instance et interroge le système. 
+L'étape 2b.1 lie Vulkan, ouvre la session, fait suivre à une machine d'états les événements du runtime, boucle sur attente, début et fin de trame, ouvre les espaces de référence et lit les poses réelles. 
+Il pose aussi une règle de temps : les instants du runtime passent tels quels dans l'application, qui doit dater ses demandes de pose avec l'instant prédit de la trame et jamais avec l'horloge de la session.
+
+Ce que l'en-tête dit ne pas faire : une seule chose, entre parenthèses. La boucle de trame est écrite sans couches, et l'image dans le casque est renvoyée à l'étape 2b.2. Le fichier NkXrOpenXRBackend.h va plus loin dans la réserve : il met toute l'étape 2b au futur.
+
+Comment le fichier dit qu'il se comporte quand il ne sait pas faire : le .h promet que chaque appel non couvert le dit au journal au lieu de faire semblant. En lisant le code, c'est vrai là où un échec pourrait passer inaperçu. Un loader demandé et introuvable donne un avertissement. 
+L'absence de tout point d'entrée donne une erreur. Un manifeste illisible donne son chemin. Le bloc réservé aux autres plateformes que Windows (à partir de la ligne 1959) est plus pauvre : un seul appel au journal pour toutes ses fonctions. Initialize y écrit que le backend n'est pas porté et rend false. 
+Les autres rendent false ou une valeur vide sans rien écrire. Cela tient parce qu'Initialize a déjà échoué et que la session n'existe pas, mais la promesse du .h est plus large que ce que ce bloc fait.
+
+Ce que le code dit et que l'en-tête ne dit plus : l'en-tête est en retard sur le fichier. CreateHmdSwapchains (ligne 953) et SubmitEyes (ligne 1059) sont déjà écrites, et ce sont les fonctions de l'étape 2b.2. Un lecteur qui croirait l'en-tête chercherait un manque qui n'existe plus. 
+Pour savoir où en est le fichier, la liste de ses fonctions est plus fiable que son premier paragraphe.

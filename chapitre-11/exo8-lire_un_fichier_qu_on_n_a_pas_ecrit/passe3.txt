@@ -1,0 +1,21 @@
+Ma question : comment le fichier Kernel/Runtime/NKXR/src/NKXR/Backend/NkXrOpenXRBackend.cpp trouve-t-il le runtime OpenXR, et que fait-il quand il n'en trouve aucun ?
+
+Le chemin que j'ai suivi : tout part de NkXrOpenXRBackend::Initialize (ligne 312). Elle alloue l'état OxrState, puis essaie trois voies dans l'ordre.
+
+Première voie, la variable NK_XR_OPENXR_LOADER (ligne 321). Si elle est posée et non vide, le fichier charge la bibliothèque qu'elle nomme avec LoadLibraryA. Si le chargement échoue, il écrit un avertissement qui dit que le réglage est ignoré (ligne 332), puis il continue.
+
+Deuxième voie, le loader standard : LoadLibraryA("openxr_loader.dll") (ligne 337), qui laisse Windows chercher ce nom. Si une bibliothèque est chargée, le fichier lui demande xrGetInstanceProcAddr avec GetProcAddress (ligne 340). C'est le seul point d'entrée dont il a besoin : toutes les autres fonctions OpenXR sont demandées à travers lui, ce qui explique les 66 pointeurs de l'état.
+
+Troisième voie, la découverte directe, seulement si aucun point d'entrée n'a été trouvé. Le fichier libère la bibliothèque éventuelle (ligne 346) puis appelle LoadActiveRuntimeDirect (ligne 349, définie ligne 242). Celle-ci lit dans le registre, sous HKEY_LOCAL_MACHINE, la valeur ActiveRuntime de SOFTWARE\Khronos\OpenXR\1 (ligne 245). Valeur absente : une ligne d'information et un retour vide. 
+Valeur présente : elle ouvre le manifeste avec fopen, en lit au plus 2 047 octets (lignes 256 et 257), et ExtractLibraryPath y cherche la clé library_path. Un chemin relatif est complété par le dossier du manifeste. LoadLibraryA charge enfin le runtime. Chaque échec de cette suite écrit une erreur qui nomme le fichier en cause.
+
+Un runtime chargé de cette façon n'est pas un loader. Le fichier lui demande donc xrNegotiateLoaderRuntimeInterface (ligne 352) et annonce les versions d'interface de 1 à la version courante, et les versions d'API de 1.0.0 à n'importe quelle 1.x. La réponse contient le point d'entrée cherché.
+
+Si getProc est encore vide après les trois voies, le fichier écrit une erreur (ligne 380) qui dit qu'il n'y a ni loader ni runtime actif et qui nomme la variable à utiliser, appelle Shutdown et rend false. Sinon il écrit d'où le point d'entrée a été chargé (ligne 385) et passe aux extensions.
+
+Deux choses que je relève sur ce chemin.
+
+La première : le simulateur n'est pas dans ce fichier. Le chapitre donne quatre étapes, variable, loader, découverte, simulateur, et le fichier n'en fait que trois. Quand Initialize rend false, NkXrBackendFactory::Create détruit le backend et rend nullptr (NkXrSession.cpp, lignes 43 à 45). Le repli sur le simulateur est écrit chez l'appelant, dans la démo NKXRDemo (main.cpp, vers la ligne 355).
+
+La seconde : un cas où la trace peut mentir, d'après ma lecture seulement, car je n'ai pas pu exécuter ce code sous Windows. La variable loadedFrom reçoit le chemin de NK_XR_OPENXR_LOADER (ligne 324) avant qu'on sache si le chargement a réussi. Si ce chemin est faux et que openxr_loader.dll se charge ensuite, rien ne corrige loadedFrom, et la ligne 385 annonce un chargement depuis le chemin qui avait échoué. 
+Le commentaire des lignes 326 à 331 dit que la trace finale nomme le vrai chemin. C'est vrai pour la découverte directe, qui réécrit loadedFrom, pas pour le loader standard. L'avertissement de la ligne 332 reste juste, donc le journal contiendrait deux phrases qui se contredisent. Pour le vérifier : poser NK_XR_OPENXR_LOADER sur un chemin qui n'existe pas, sur une machine où openxr_loader.dll se trouve, et lire les deux lignes.

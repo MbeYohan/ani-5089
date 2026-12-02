@@ -1,0 +1,9 @@
+Les deux configurations comparees : le même test.cpp, construit par Jenga en Debug (valeurs-sim.txt) puis en Release (valeurs-autre.txt), avec le backend simulateur dans les deux cas, sans fenêtre, sur une pose scriptée : yaw 30 degrés, pitch 0, position 0,25 ; 1,62 ; -0,40. 
+Ce sont deux exécutions de deux exécutables. Je n'ai pas pu comparer deux backends. Le backend OpenXR ne peut pas démarrer sans fenêtre, parce que sa session ne naît que dans BindVulkan, qui demande un périphérique Vulkan (NkXrOpenXRBackend.cpp, ligne 839 et suivantes). 
+Le rendu logiciel proposé par l'énoncé ne change rien à un test où rien n'est dessiné.
+ 
+Ce que ce test prouve : les dix lignes sont identiques en Debug et en Release, et comparaison.txt ne contient que des zéros. Les valeurs ne dépendent donc pas de l'optimisation du compilateur. Elles ne dépendent pas non plus du moment où les trames tombent : l'instant est arrondi à la période la plus proche, et l'image tourne 0, 1, 2 comme la file de trois images le prévoit. 
+x et y valent 223 et 1620, les mêmes valeurs que le test calcule à la main à partir de la pose : 0,25 moins la moitié de 0,063 fois le cosinus de 30 degrés pour x, et 1,62 pour y. C'est plus fort que d'être égaux entre eux, car deux configurations qui se trompent de la même façon seraient égales aussi.
+ 
+Ce qu'il ne prouve pas : rien sur un vrai casque. Le runtime, la liaison Vulkan et les poses d'un capteur réel ne sont pas testés. La pose est figée et sa vitesse est nulle, donc aucune prédiction n'est exercée. L'instant arrondi cache un retard de moins d'une demi-période, soit environ 7 ms à 72 Hz. 
+Aucun pixel n'est comparé : l'image peut être fausse avec un bon index. Les deux exécutables ont tourné sur la même machine avec le même compilateur, donc une autre architecture n'est pas couverte.

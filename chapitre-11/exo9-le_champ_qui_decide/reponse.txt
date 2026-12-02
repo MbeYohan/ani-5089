@@ -1,0 +1,10 @@
+Ce qui a change : une seule ligne de main.cpp, la valeur du champ backend du descripteur de session, qui passe de NK_XR_BACKEND_SIMULATOR à NK_XR_BACKEND_OPENXR (diff.txt). Le chemin pris au démarrage a changé avec elle. 
+Le journal du premier lancement ne contient aucune erreur du backend XR. Celui du second contient une erreur de NkXrOpenXRBackend.cpp, ligne 380 : aucun loader et aucun runtime actif n'ont été trouvés, donc aucune des trois voies du fichier n'a abouti. 
+Un repli a eu lieu : la session casque n'a pas pu naître, fabrique.cpp a remis le champ sur SIMULATOR et recréé la session. Je n'ai donc jamais ouvert de casque, et casque.png montre la scène du simulateur.
+ 
+Ce qui n'a pas change : tout le reste. main.cpp hors la ligne du champ, fabrique.cpp, la boucle de rendu et la scène sont les mêmes dans les deux exécutions, et la scène s'est affichée dans les deux : chaque journal contient les lignes du ciel procédural. 
+Un écart de temps existe, 125 ms pour le ciel au premier lancement contre 14 ms au second. Je l'attribue au cache de l'environnement, que le premier lancement a écrit (ligne sauvegarde) et que le second a relu (ligne cache LU), pas au backend.
+ 
+Ou je testerais si j'avais un casque : sur la liaison, pas sur la boucle. Je lancerais l'application avec le champ sur OPENXR, sur une machine où le runtime est actif et le casque branché, et je lirais le journal dans l'ordre : le chemin de bibliothèque chargé, le nom du système avec la taille recommandée par œil, puis la ligne qui dit que la liaison Vulkan a réussi. 
+Il faudrait pour cela le build Vulkan que cette copie a retiré. Ensuite je reprendrais le test de l'exercice 10 avec le casque posé immobile sur une table, et je comparerais l'instant arrondi, l'index d'image et la hauteur en millièmes, avec une tolérance de quelques millièmes, car un capteur réel n'est jamais parfaitement fixe. 
+Je laisserais la résolution hors du test : 640 contre 2080 dépend du matériel.
