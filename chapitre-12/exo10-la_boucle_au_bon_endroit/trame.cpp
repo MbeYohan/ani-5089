@@ -774,6 +774,7 @@ int nkmain(const NkEntryState &state) {
 			rMain->EndFrame();
 			JournaliserTrame(frameIdx, rMain->GetStats(), uint64(eyeW) * uint64(eyeH), echelleMille);
 
+#if 0
 			if (xrBound) {
 				auto *vkDevice = static_cast<NkVulkanDevice *>(device);
 				const uint64 imageLeft = uint64(uintptr_t(
@@ -786,6 +787,7 @@ int nkmain(const NkEntryState &state) {
 					vkDevice->GetVkImage(rMain->GetTextures()->GetRHIHandle(eyeTargets[1]->GetDepthResult()).id)));
 				xrSession->SubmitEyes(views, imageLeft, imageRight, eyeW, eyeH, depthLeft, depthRight, 0.05f, 200.f);
 			}
+#endif
 		}
 
 		nkxr::NkXrLayerProjection projLayer;

@@ -1,0 +1,11 @@
+Ce qui m'a etonne : sur la capture de référence à la pose 0 degré (avec.png), des zones sombres sous le cube et sous l'autre barre bleue. Je voulais savoir si ces zones font partie des objets ou si elles viennent d'un effet ajouté par le rendu. 
+Les deux captures sont prises dans les mêmes conditions : même pose (NK_XR_SIM_POSE=0,0,0,1.5,0), même trame (100), même échelle (1000), même backend (OpenGL). La scène avance par un pas fixe de 1/72 s, donc le cube est à la même place sur les deux images.
+ 
+Le poste que j'ai coupe : les ombres du soleil, avec l'interrupteur NK_XR_SHADOW. Je pose NK_XR_SHADOW=0 avant de lancer la démo, et c'est le même exécutable, sans recompiler. Sans la variable, les ombres sont allumées. 
+L'interrupteur existe déjà dans la démo NKXRDemo du dépôt Nkentseu, et interrupteurs.cpp le reprend isolé avec NK_XR_SSAO, NK_XR_BLOOM et NK_XR_TAA, que je compile et lance seul pour voir l'état changer. 
+J'ai aussi capturé, à chaque pose, la scène avec TAA coupé, avec SSAO allumé et avec bloom allumé. Ces trois captures ont exactement la même taille en octets que la référence. Je n'ai pas comparé leurs pixels, donc je ne conclus rien sur ces trois postes.
+ 
+Ce que la comparaison a montre : sur sans.png il n'y a plus d'ombre sous le cube ni sous l'autre barre bleue, et le reste de l'image est identique à avec.png. La cause des zones sombres est donc la passe d'ombres du soleil. 
+Elles ne viennent ni de la couleur des objets ni de leur géométrie, puisque rien d'autre ne bouge quand je coupe le poste. Les tailles de fichier vont dans le même sens : à 0 degré la capture passe de 40023 à 33819 octets sans les ombres, soit 15,5 % de moins. 
+À 180 degrés les cinq captures ont la même taille, donc la coupure n'y a probablement rien changé, mais je n'ai pas ouvert ces images. La règle que j'en retiens : un interrupteur qui retire un seul poste et rien d'autre isole sa cause en une exécution. 
+Si les zones sombres étaient restées sur sans.png, la cause aurait été la scène elle-même.

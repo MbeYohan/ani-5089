@@ -1,0 +1,3 @@
+echelle : 1000, pixels : 454968, gpu : 10865, cpu : 13353, cadence : 8647
+echelle : 850, pixels : 328515, gpu : 8570, cpu : 6897, cadence : 10994
+echelle : 700, pixels : 222606, gpu : 6883, cpu : 6774, cadence : 13720
