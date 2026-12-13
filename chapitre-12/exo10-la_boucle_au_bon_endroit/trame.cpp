@@ -23,6 +23,10 @@
 
 #include "NKXR/NKXR.h"
 
+void InterrupteurOmbres(nkentseu::renderer::NkLightDesc &soleil);
+void InterrupteursPostTraitement(nkentseu::renderer::NkRendererConfig &cfg);
+
+#include <thread>
 #include <cstdlib>
 #include <cstdio>
 #include <cstring>
@@ -468,6 +472,7 @@ int nkmain(const NkEntryState &state) {
 			cfgEye.shadow.cascadeCount = uint32(EnvU64("NK_XR_SHADOW_CASCADES", 2));
 			cfgEye.postProcess.taa = (EnvU64("NK_XR_TAA", 1) != 0);
 		}
+		InterrupteursPostTraitement(cfgEye);
 		rEye[e] = NkRenderer::Create(device, cfgEye);
 		if (rEye[e] == nullptr) {
 			logger.Errorf("[NKXRDemo] Renderer œil %u KO\n", e);
@@ -533,7 +538,6 @@ int nkmain(const NkEntryState &state) {
 	uint64 paceLastFrame = 0;
 	const bool xrHalfRate = xrDesc.halfRate;
 	NkChrono frameLimiter;
-	const bool xrShadowOn = (EnvU64("NK_XR_SHADOW", 1) != 0);
 	const bool spectatorView = (EnvU64("NK_XR_SPECTATOR", xrBound ? 1 : 0) != 0);
 	NkVec3f worldOffset(0.f, 0.f, 0.f);
 	NkChrono locoChrono;
@@ -689,7 +693,7 @@ int nkmain(const NkEntryState &state) {
 				sun.direction = { -0.4f, -1.f, -0.3f };
 				sun.color = { 1.f, 0.95f, 0.85f };
 				sun.intensity = 3.f;
-				sun.castShadow = xrShadowOn;
+				InterrupteurOmbres(sun);
 				sun.shadowStatic = false;
 				sctx.lights.PushBack(sun);
 
@@ -815,6 +819,15 @@ int nkmain(const NkEntryState &state) {
 				NkChrono::SleepNanoseconds(int64((targetSeconds - elapsedSeconds) * 1e9));
 			}
 			frameLimiter.Reset();
+		}
+
+		{
+			static const uint64 hzMax = EnvU64("NK_TRAME_HZ", 0);
+			static std::chrono::steady_clock::time_point prochaine = std::chrono::steady_clock::now();
+			if (hzMax > 0) {
+				prochaine += std::chrono::nanoseconds(1000000000ll / (long long)hzMax);
+				std::this_thread::sleep_until(prochaine);
+			}
 		}
 
 		if (xrBound && frameIdx - paceLastFrame >= 144u) {
