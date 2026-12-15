@@ -1,0 +1,14 @@
+manche  seuillee  retiree   ecart (m/s)
+  0.00    0.0000   0.0000   0.000e+00
+  0.08    0.0000   0.0000   0.000e+00
+  0.15    0.3750   0.0000   3.750e-01
+  0.30    0.7500   0.4412   3.088e-01
+  0.60    1.5000   1.3235   1.765e-01
+  1.00    2.5000   2.5000   0.000e+00
+
+manche tire en arriere
+ -0.30   -0.7500  -0.4412
+
+les deux axes traites separement
+manche (1.00 ; 1.00), longueur 1.4142, vitesse 3.5355 m/s
+manche (0.14 ; 0.14), longueur 0.1980, vitesse 0.0000 m/s

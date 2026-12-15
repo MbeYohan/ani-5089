@@ -1,0 +1,9 @@
+Les quatre fautes de la version naturelle :
+Elle plonge quand on regarde en bas. Elle monte quand on regarde en haut. Elle roule quand la tête est inclinée, car la droite de la tête a alors une composante verticale : à 30 degrés, un pas de côté monte ou descend à 1,25 m/s. Elle ne se protège pas du regard vertical. Tête figée à 45 degrés vers le bas, manche poussé pendant 72 images de 1/72 s, soit 2,5 m de course : les yeux passent de 1,600 m à -0,168 m, sous le sol. Sur regard-bas.png il ne reste que le fond et la main. Dans les mêmes conditions, la version corrigée garde les yeux à 1,600 m et avance de 2,5 m (corrige.png).
+La version corrigée trompe encore dans un cas. A 120 degrés, tête renversée en arrière, le manche poussé vers l'avant fait reculer de 2,5 m, car l'avant projeté au sol s'est retourné.
+
+Ce que j'applique le decalage :
+Aux deux yeux, à la manette et aux articulations des mains, par une seule fonction, DansLeMonde. La main reste à la même place à l'écran sur les deux captures alors que les yeux ont changé de position : elle a suivi le décalage. Les poses envoyées au compositeur restent celles du suivi, sans décalage, car il attend les vraies mesures.
+
+Pourquoi je n'ecris jamais dans la pose :
+La pose est une mesure, et la prédiction tire les vitesses de son historique. Une position écrite à la main donne une vitesse énorme, donc un sursaut. La mesure suivante l'écraserait de toute façon. Avec un décalage à part, le suivi reste intact et je sais toujours où est la tête dans la pièce réelle.
