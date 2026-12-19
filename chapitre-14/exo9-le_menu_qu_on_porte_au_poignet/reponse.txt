@@ -1,0 +1,8 @@
+Mon seuil de produit scalaire :
+Le seuil est 0,70. Le produit scalaire de la normale de la paume et de l'inverse de la direction du regard vaut 1 quand la paume fait face au visage, et 0 quand elle est à 90 degrés. 0,70 correspond à 46 degrés d'écart : le menu s'ouvre quand la paume est tournée vers moi sans exiger un alignement parfait, et se range dès que le poignet descend. Un seuil trop bas laisserait le menu ouvert en permanence.
+
+Pourquoi j'emploie la pose de visee :
+La pose de paume dit où la main tient la manette, la pose de visée dit dans quelle direction elle pointe. Un rayon parti de la paume part dans la direction où la main est tenue, pas dans celle où je crois viser : il tombe à côté des boutons. Je compose donc le menu sur la paume gauche et je lance le rayon depuis la visée de la main droite.
+
+Ce que j'ai ajoute pour qu'on ne rate pas les boutons :
+Les boutons font 0,17 m sur 0,035 m et le menu est à 0,35 m de l'oeil : un bouton occupe 5,7 degrés de haut. Une cible d'écran de 0,5 degré est la référence de l'exercice 4, ce bouton en fait 11 fois plus. Le rayon est dessiné en trait, le bouton visé change de couleur, et une vibration de 0,04 s part dès que le rayon entre sur un bouton.

@@ -1,0 +1,8 @@
+Ma hauteur de lettre :
+La règle donne la distance divisée par 57. Mon panneau est à 750 mm, donc 750 / 57 = 13,2 mm, soit un degré d'angle. Je garde ces 13,2 mm aux trois distances, 750, 1500 et 3000 mm. Le programme calcule cette valeur, elle n'est écrite nulle part. La densité de mon rendu est de 19,9 pixels par degré, tirée du champ de vision de l'oeil gauche et de la largeur de la fenêtre.
+
+A quelle distance ca cesse d'etre lisible :
+A 750 mm la lettre fait 19,98 pixels de haut : PENIBLE. A 1500 mm la lettre fait 9,99 pixels de haut : ILLISIBLE. A 3000 mm la lettre fait 5,00 pixels de haut : ILLISIBLE. À 750 mm on est pile sur la limite : 19,98 pixels contre 20, à 0,1 % près. La lecture cesse nettement à 1500 mm, avec 9,99 pixels, la moitié. Le seuil de 20 pixels tombe à environ 749 mm, ce que la règle prévoyait puisque la lettre est calculée pour 750 mm.
+
+Ce que j'ai supprime du texte :
+Une affiche de salle faite pour un écran porterait aussi les tarifs, le règlement et les contacts. J'ai retiré tout cela et gardé ce qu'on cherche en entrant : le nom, le nombre de postes, les horaires, la sortie. Le panneau compte 72 caractères, sous la limite de 100.
