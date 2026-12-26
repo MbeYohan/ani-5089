@@ -1,0 +1,7 @@
+Ce que je vois si je me dessine moi-meme : tout l'écran prend la couleur de mon cube, un rouge uni pour le participant a. La salle, la table et l'autre personne disparaissent. On croit à une panne du rendu ou de la caméra, alors que la cause est dans le réseau : mon paquet diffusé me revient et je dessine ma tête autour de mes yeux. L'option --moi retire le filtre et reproduit le symptôme. Mon rendu dessine les deux côtés des faces. Un moteur qui supprime les faces arrière ne montrerait pas l'intérieur du cube, et le bogue serait bien plus discret : il resterait surtout le repère blanc devant les yeux.
+
+Comment je sais ou l'autre regarde : un petit pavé blanc est collé sur la face avant du cube de tête, du côté des z négatifs de sa pose. Il tourne avec le quaternion reçu. S'il est face à moi, la personne me regarde. S'il est décalé sur le côté, elle regarde ailleurs, et s'il disparaît elle me tourne le dos.
+
+Pourquoi trois cubes suffisent : la tête dit où la personne est et ce qu'elle regarde, les deux mains disent ce qu'elle montre ou saisit. Ces trois poses sont mesurées, le reste du corps ne l'est pas. Un bras deviné qui se plie de travers attire l'oeil plus que l'absence de bras, et le cerveau complète très bien ce qui manque.
+
+Conditions de relevé : vue-a.png et vue-b.png viennent des participants a et b, lancés sur un seul ordinateur dans des environnements réseau séparés, sous Wine. Un participant c, en bleu dans vue-a, montre une deuxième couleur.
